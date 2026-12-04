@@ -52,10 +52,16 @@ export interface PartnerLanding {
   logoLabel?: string;
   /** Where the complimentary onboarding call is booked. */
   setupCallUrl: string;
+  /** YouTube id of the demo video played on the page (the part after `v=`).
+      Leave it out and the page renders no video section. */
+  demoVideoId?: string;
   theme: PartnerTheme;
 }
 
 const NATALIE_SETUP_CALL = 'https://calendly.com/amy-lexara/lexara-engage-demo-1';
+
+// The 1-minute Engage demo, the same video /features and /demo link to.
+const ENGAGE_DEMO_VIDEO = 'H0zwv3Ppsyw';
 
 export const SBMI: PartnerLanding = {
   slug: 'sbmi',
@@ -69,6 +75,7 @@ export const SBMI: PartnerLanding = {
   logoSrc: '/images/smb_preferred_2.png',
   logoHeight: 75,
   setupCallUrl: NATALIE_SETUP_CALL,
+  demoVideoId: ENGAGE_DEMO_VIDEO,
   theme: {
     accent: '#00953b', // SBM green
     accentDark: '#007d31',
@@ -93,6 +100,7 @@ export const WYSB: PartnerLanding = {
   logoHeight: 125,
   logoLabel: 'Preferred Partner of the',
   setupCallUrl: NATALIE_SETUP_CALL,
+  demoVideoId: ENGAGE_DEMO_VIDEO,
   theme: {
     accent: '#ffc425', // Wyoming gold
     accentDark: '#e6a800',

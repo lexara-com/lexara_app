@@ -18,6 +18,14 @@ const { theme } = partner;
 
 const CTA_URL = partnerSignupUrl(partner);
 
+// The demo plays on this page (lexara.app/<slug>#demo) so a member who came
+// to watch it is one click from signup instead of on YouTube. The nocookie
+// host sets no YouTube cookies until the visitor presses play; rel=0 keeps the
+// end-of-video suggestions to Lexara's own channel.
+const DEMO_EMBED_URL = partner.demoVideoId
+  ? `https://www.youtube-nocookie.com/embed/${partner.demoVideoId}?rel=0`
+  : null;
+
 // "How it works" steps: each step's number links to where that step happens.
 const FEATURES_URL = '/features';
 
@@ -80,7 +88,13 @@ const year = new Date().getFullYear();
           </p>
           <div class="cta-row">
               <a class="btn" href={CTA_URL}>Claim your member offer</a>
-              <a class="btn btn-ghost" href="#how">See how it works</a>
+              {
+                DEMO_EMBED_URL ? (
+                  <a class="btn btn-ghost" href="#demo">Watch the 1-minute demo</a>
+                ) : (
+                  <a class="btn btn-ghost" href="#how">See how it works</a>
+                )
+              }
           </div>
           <div class="cta-row" style="margin-top:0px">
             <p class="microcopy">Start a 30-day free trial &middot; cancel anytime.</p>
@@ -116,6 +130,31 @@ const year = new Date().getFullYear();
           </p>
         </div>
       </div>
+
+      <!-- Demo video, with the signup CTA directly under it -->
+      {
+        DEMO_EMBED_URL && (
+          <section class="section demo" id="demo">
+            <div class="wrap">
+              <h2 class="title">See <em>Engage</em> in one minute</h2>
+              <div class="demo-frame">
+                <iframe
+                  src={DEMO_EMBED_URL}
+                  title="Lexara Engage 1-minute demo"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                />
+              </div>
+              <div class="demo-cta">
+                <a class="btn" href={CTA_URL}>Claim your member offer</a>
+                <p class="demo-note">Start a 30-day free trial &middot; cancel anytime.</p>
+              </div>
+            </div>
+          </section>
+        )
+      }
 
       <!-- Value props -->
       <section class="section" id="how">
@@ -420,6 +459,15 @@ const year = new Date().getFullYear();
 
   /* Sections */
   .section{padding:64px 0}
+
+  /* Demo video. scroll-margin keeps the heading clear of the viewport edge
+     when the email's #demo link lands here; the section that follows drops its
+     top padding so the two don't stack 128px of space. */
+  .demo{padding-bottom:0;scroll-margin-top:16px}
+  .demo-frame{position:relative;max-width:820px;margin:32px auto 0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--navy);border:1px solid var(--line);box-shadow:0 14px 40px rgba(30,43,59,.14)}
+  .demo-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .demo-cta{text-align:center;margin-top:28px}
+  .demo-note{font-size:13px;color:var(--muted);margin-top:12px}
   .section h2.title{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--navy);letter-spacing:-.3px;text-align:center;max-width:640px;margin:0 auto}
   .section p.subtitle{text-align:center;color:var(--body);font-size:17px;margin:14px auto 0;max-width:64ch}
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:44px}

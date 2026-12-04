@@ -100,6 +100,7 @@ export const WYSB: PartnerLanding = {
   logoHeight: 125,
   logoLabel: 'Preferred Partner of the',
   setupCallUrl: NATALIE_SETUP_CALL,
+  demoVideoId: ENGAGE_DEMO_VIDEO,
   theme: {
     accent: '#ffc425', // Wyoming gold
     accentDark: '#e6a800',

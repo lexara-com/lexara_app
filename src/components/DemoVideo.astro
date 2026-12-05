@@ -8,10 +8,10 @@ const consoleUrl = getConsoleUrl(Astro.locals);
 const DEMO_VIDEO_ID = 'H0zwv3Ppsyw';
 ---
 <section id="demo-video" aria-labelledby="demo-video-heading" class="scroll-mt-24 bg-lexara-white-smoke px-6 py-14 text-lexara-dark-navy lg:py-20">
-    <div class="mx-auto max-w-[900px] text-center">
-        <p class="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-lexara-light-navy lg:text-base">Watch the Demo</p>
+    <div class="mx-auto max-w-[1200px]">
+        <p class="mb-8 text-sm font-semibold uppercase tracking-[0.2em] text-lexara-light-navy lg:text-base">Watch the Demo</p>
         <h2 id="demo-video-heading" class="font-serif text-[1.75rem] font-normal leading-[1.15] lg:text-4xl">See <span class="italic">Engage</span> in One Minute</h2>
-        <div class="mt-8 aspect-video overflow-hidden rounded-[1.75rem] bg-lexara-dark-navy shadow-[0_1px_2px_rgba(30,43,59,.05),0_10px_28px_rgba(30,43,59,.12)]">
+        <div class="mx-auto mt-8 aspect-video max-w-[900px] overflow-hidden rounded-[1.75rem] bg-lexara-dark-navy shadow-[0_1px_2px_rgba(30,43,59,.05),0_10px_28px_rgba(30,43,59,.12)]">
             <iframe
                 src={`https://www.youtube-nocookie.com/embed/${DEMO_VIDEO_ID}?rel=0`}
                 title="Lexara Engage 1-minute demo"

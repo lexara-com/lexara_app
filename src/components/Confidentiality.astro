@@ -1,0 +1,24 @@
+---
+// Wording here matches the security statements already published on the
+// pricing, features and privacy pages. Keep them in step if those change.
+const points = [
+    { title: 'Never Used to Train AI', body: 'We never use your data or your clients’ data to train AI models.' },
+    { title: 'Encrypted', body: 'Client data is encrypted in transit and at rest. Our SOC 2 audit is in progress.' },
+    { title: 'No Legal Advice', body: 'Engage gathers the facts and runs the conflicts check. It gives no legal advice.' },
+    { title: 'A Lawyer Decides', body: 'Your lawyers review every file, clear every conflict, and decide which matters to take.' },
+];
+---
+<section aria-labelledby="confidentiality-heading" class="bg-lexara-white-smoke px-6 py-4">
+    <div class="mx-auto max-w-[1200px] rounded-[2rem] bg-lexara-dark-navy px-6 py-10 text-lexara-white-smoke sm:px-10 sm:py-12 lg:rounded-[2.5rem] lg:px-14 lg:py-14">
+        <p class="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-lexara-sky-blue lg:text-base">Confidentiality</p>
+        <h2 id="confidentiality-heading" class="max-w-3xl font-serif text-[1.75rem] font-normal leading-[1.2] lg:text-4xl">Your Clients’ Information Stays Confidential.</h2>
+        <div class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {points.map((p) => (
+                <div>
+                    <h3 class="font-serif text-xl font-normal">{p.title}</h3>
+                    <p class="mt-2 text-base leading-relaxed text-lexara-white-smoke/85">{p.body}</p>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,40 @@
+---
+// "What you receive" — shows the lawyer's side of an intake, which the hero
+// demo (the prospect's side) never reveals. Both images are real screenshots
+// of the Engage console showing a made-up sample matter (no real client data).
+// Retake them from the console if the screens change.
+const shots = [
+    {
+        title: 'Prospect Summary',
+        src: '/images/engage-summary-sample.png',
+        width: 1037,
+        height: 281,
+        alt: 'Engage console screenshot: a written summary of a sample prospect’s car accident matter, drawn from the intake interview.',
+    },
+    {
+        title: 'Conflicts Check',
+        src: '/images/engage-conflicts-sample.png',
+        width: 1037,
+        height: 669,
+        alt: 'Engage console screenshot: the conflicts review for the same sample matter, listing three names with match percentages, one marked Confirmed, one Cleared, and one below the threshold.',
+    },
+];
+---
+<section aria-labelledby="receive-heading" class="bg-lexara-white-smoke px-6 py-14 text-lexara-dark-navy lg:py-20">
+    <div class="mx-auto max-w-[1200px]">
+        <p class="mb-8 text-sm font-semibold uppercase tracking-[0.2em] text-lexara-light-navy lg:text-base">What You Receive</p>
+        <h2 id="receive-heading" class="font-serif text-[1.75rem] font-normal leading-[1.15] lg:text-4xl">Before You Say Hello, You Know <span class="italic">the Story</span> <br class="hidden lg:block" /> and <span class="italic">the Conflicts Result.</span></h2>
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-lexara-light-navy lg:text-lg"><span class="italic">Engage</span> organizes the facts and shows you every possible conflict. It does not score the prospect or tell you whether to take the matter. That decision stays with you.</p>
+        <div class="mt-10 grid grid-cols-1 gap-6">
+            {shots.map((shot) => (
+                <figure class="rounded-[1.75rem] border border-[#E0DCD7] bg-white p-5 shadow-[0_1px_2px_rgba(30,43,59,.05),0_10px_28px_rgba(30,43,59,.06)] lg:p-6">
+                    <figcaption class="mb-4 flex items-center justify-between gap-4">
+                        <span class="font-serif text-xl">{shot.title}</span>
+                        <span class="rounded-full bg-lexara-white-smoke px-3 py-1 text-xs font-semibold uppercase tracking-wider text-lexara-light-navy">Sample Matter</span>
+                    </figcaption>
+                    <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-lexara-dark-navy/10" />
+                </figure>
+            ))}
+        </div>
+    </div>
+</section>

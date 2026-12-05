@@ -1,0 +1,56 @@
+---
+// "What you receive" — shows the lawyer's side of an intake, which the hero
+// demo (the prospect's side) never reveals. The names and facts below are
+// invented sample data, labelled as a sample on the page.
+const facts = [
+    { label: 'Matter', value: 'Divorce with two minor children' },
+    { label: 'Other party', value: 'Daniel R. Whitcomb (spouse)' },
+    { label: 'Key dates', value: 'Separated in March. No court filings yet.' },
+    { label: 'What she wants', value: 'Primary custody and to keep the family home' },
+];
+const matches = [
+    { name: 'Daniel R. Whitcomb', match: '96% name match', standing: 'Former client · closed matter', flag: true },
+    { name: 'Whitcomb Family Dental, PLLC', match: 'Related party', standing: 'No current matter', flag: false },
+];
+---
+<section aria-labelledby="receive-heading" class="bg-lexara-white-smoke px-6 py-14 text-lexara-dark-navy lg:py-20">
+    <div class="mx-auto max-w-[1200px]">
+        <p class="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-lexara-light-navy lg:text-base">What You Receive</p>
+        <h2 id="receive-heading" class="max-w-3xl font-serif text-[1.75rem] font-normal leading-[1.15] lg:text-4xl">Before You Say Hello, You Know the Story and the Conflicts Result.</h2>
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-lexara-light-navy lg:text-lg"><span class="italic">Engage</span> organizes the facts and shows you every possible conflict. It does not score the prospect or tell you whether to take the matter. That decision stays with you.</p>
+        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div class="rounded-[1.75rem] border border-[#E0DCD7] bg-white p-7 shadow-[0_1px_2px_rgba(30,43,59,.05),0_10px_28px_rgba(30,43,59,.06)] lg:p-8">
+                <div class="flex items-center justify-between gap-4">
+                    <h3 class="font-serif text-xl font-normal">Prospect Summary</h3>
+                    <span class="rounded-full bg-lexara-white-smoke px-3 py-1 text-xs font-semibold uppercase tracking-wider text-lexara-light-navy">Sample</span>
+                </div>
+                <p class="mt-1 text-sm text-lexara-light-navy">Maria Alvarez · Family Law · received 9:14 PM</p>
+                <dl class="mt-5 divide-y divide-lexara-dark-navy/10">
+                    {facts.map((f) => (
+                        <div class="grid grid-cols-[8.5rem_1fr] gap-4 py-3 text-base">
+                            <dt class="font-semibold">{f.label}</dt>
+                            <dd class="text-lexara-light-navy">{f.value}</dd>
+                        </div>
+                    ))}
+                </dl>
+                <p class="mt-4 text-sm text-lexara-light-navy">Full transcript attached, with a time stamp on every answer.</p>
+            </div>
+            <div class="rounded-[1.75rem] border border-[#E0DCD7] bg-white p-7 shadow-[0_1px_2px_rgba(30,43,59,.05),0_10px_28px_rgba(30,43,59,.06)] lg:p-8">
+                <div class="flex items-center justify-between gap-4">
+                    <h3 class="font-serif text-xl font-normal">Conflicts Check</h3>
+                    <span class="rounded-full bg-lexara-white-smoke px-3 py-1 text-xs font-semibold uppercase tracking-wider text-lexara-light-navy">Sample</span>
+                </div>
+                <p class="mt-1 text-sm text-lexara-light-navy">Run before the interview · logged 9:11 PM</p>
+                <ul role="list" class="mt-5 space-y-4">
+                    {matches.map((m) => (
+                        <li class:list={['rounded-2xl border p-4', m.flag ? 'border-lexara-mahogany/40 bg-lexara-mahogany/5' : 'border-lexara-dark-navy/10']}>
+                            <p class="text-base font-semibold">{m.name}</p>
+                            <p class="mt-1 text-sm text-lexara-light-navy">{m.match} · {m.standing}</p>
+                        </li>
+                    ))}
+                </ul>
+                <p class="mt-4 text-sm text-lexara-light-navy">2 possible conflicts for attorney review. Nothing is cleared until a lawyer clears it.</p>
+            </div>
+        </div>
+    </div>
+</section>

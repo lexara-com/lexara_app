@@ -1,0 +1,50 @@
+---
+// The questions lawyers raise most often before trying Engage.
+const questions = [
+    {
+        q: 'We already check conflicts with a spreadsheet. Why change?',
+        a: 'A spreadsheet finds the exact name you type. <em>Engage</em> also flags related parties and opposing parties, and it can run the check before the prospect describes their situation, so you never hear the facts from someone you cannot represent.',
+    },
+    {
+        q: 'Wouldn’t prospects rather pick up the phone?',
+        a: 'Prospects want to be heard. <em>Engage</em> hears them the moment they reach out, at any hour. You still make the call, and you make it already knowing why they need you.',
+    },
+    {
+        q: 'Will people really fill this out?',
+        a: 'They already do it for their doctor, dentist, and therapist. <em>Engage</em> starts with a few short questions and then becomes a conversation that asks follow-up questions based on the answers.',
+    },
+    {
+        q: 'Will this make my firm feel impersonal?',
+        a: 'It makes the first conversation more personal. You know more than the prospect’s name before you speak, and they tell their story once instead of repeating it.',
+    },
+    {
+        q: 'Does Engage give legal advice or decide which clients we take?',
+        a: 'No. <em>Engage</em> gathers the facts, runs the conflicts check, and presents both to you. It does not score prospects or recommend whether to take a matter.',
+    },
+    {
+        q: 'Is client information kept confidential?',
+        a: 'Yes. Client data is encrypted in transit and at rest, and we never use it to train AI models. Our SOC 2 audit is in progress.',
+    },
+    {
+        q: 'Can a small firm afford it?',
+        a: '<em>Engage</em> costs less than one billable hour a month: $75 for your first attorney and $50 for each additional attorney, with no charge for support staff. The first 30 days are free.',
+    },
+];
+---
+<section id="questions" aria-labelledby="questions-heading" class="bg-lexara-white-smoke px-6 py-14 text-lexara-dark-navy lg:py-20">
+    <div class="mx-auto max-w-[900px]">
+        <p class="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-lexara-light-navy lg:text-base">Questions Lawyers Ask</p>
+        <h2 id="questions-heading" class="font-serif text-[1.75rem] font-normal leading-[1.15] lg:text-4xl">Straight Answers Before You Try It.</h2>
+        <div class="mt-8 divide-y divide-lexara-dark-navy/10 border-y border-lexara-dark-navy/10">
+            {questions.map((item) => (
+                <details class="group py-5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-serif text-xl leading-snug focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lexara-mahogany">
+                        <span>{item.q}</span>
+                        <span aria-hidden="true" class="shrink-0 text-2xl text-lexara-mahogany transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-base leading-relaxed text-lexara-light-navy lg:text-lg" set:html={item.a} />
+                </details>
+            ))}
+        </div>
+    </div>
+</section>

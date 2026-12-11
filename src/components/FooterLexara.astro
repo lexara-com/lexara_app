@@ -1,4 +1,6 @@
 ---
+import { PRIVACY_URL, TERMS_URL } from '@/lib/legal';
+
 const currentYear = new Date().getFullYear();
 ---
 
@@ -30,17 +32,16 @@ const currentYear = new Date().getFullYear();
         <ul class="space-y-2">
           <li><a href="https://lexara.com/help" class="text-lexara-sky-blue hover:text-white text-sm">Help Center</a></li>
           <li><a href="/contact" class="text-lexara-sky-blue hover:text-white text-sm">Contact</a></li>
-          <li><a href="/privacy" class="text-lexara-sky-blue hover:text-white text-sm">Privacy</a></li>
-          <li><a href="/terms" class="text-lexara-sky-blue hover:text-white text-sm">Terms</a></li>
+          <li><a href={PRIVACY_URL} class="text-lexara-sky-blue hover:text-white text-sm">Privacy</a></li>
+          <li><a href={TERMS_URL} class="text-lexara-sky-blue hover:text-white text-sm">Terms</a></li>
         </ul>
       </div>
       
       <div>
         <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">Legal</h4>
         <ul class="space-y-2">
-          <li><a href="/privacy" class="text-lexara-sky-blue hover:text-white text-sm">Privacy Policy</a></li>
-          <li><a href="/terms" class="text-lexara-sky-blue hover:text-white text-sm">Terms of Service</a></li>
-          <li><a href="/cookies" class="text-lexara-sky-blue hover:text-white text-sm">Cookies</a></li>
+          <li><a href={PRIVACY_URL} class="text-lexara-sky-blue hover:text-white text-sm">Privacy Policy</a></li>
+          <li><a href={TERMS_URL} class="text-lexara-sky-blue hover:text-white text-sm">Terms of Service</a></li>
         </ul>
       </div>
     </div>

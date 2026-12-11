@@ -11,9 +11,6 @@ const PAGES = [
   '/contact',
   '/sbmi',
   '/wysb',
-  '/privacy',
-  '/terms',
-  '/cookies',
 ];
 
 export const prerender = false;

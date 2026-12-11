@@ -122,18 +122,15 @@ Test that these pages load without errors:
 - [ ] `/help`
 - [ ] `/enterprise`
 - [ ] `/docs`
-- [ ] `/privacy`
-- [ ] `/terms`
-- [ ] `/cookies`
+- [ ] `/privacy` 301s to `https://lexara.com/privacy`
+- [ ] `/terms` 301s to `https://lexara.com/terms`
+- [ ] `/cookies` 301s to `https://lexara.com/privacy`
 
-### 6. Cookie Banner
+### 6. No Tracking
 
-- [ ] Banner appears on first visit
-- [ ] "Accept All" button works
-- [ ] "Essential Only" button works
-- [ ] "View Details" link goes to `/cookies`
-- [ ] Banner doesn't reappear after choice
-- [ ] Choice is persisted in cookies
+- [ ] No cookie banner appears
+- [ ] No cookies are set by lexara.app
+- [ ] The only analytics request is Cloudflare Web Analytics (`cloudflareinsights.com`)
 
 ## Visual Testing
 
@@ -236,11 +233,9 @@ Run Lighthouse audit on homepage:
 
 ## Analytics Testing
 
-### 1. Statsig Integration
-- [ ] Page view events fire
-- [ ] Click events tracked on CTAs
-- [ ] Console shows no Statsig errors
-- [ ] Events respect cookie consent
+### 1. Cloudflare Web Analytics
+- [ ] Visits show in Cloudflare Web Analytics for the host
+- [ ] No requests to googletagmanager.com or Statsig
 
 ### 2. UTM Parameters
 - [ ] All CTA buttons include UTM parameters
@@ -257,9 +252,8 @@ Run Lighthouse audit on homepage:
 - [ ] Testimonials load correctly
 - [ ] Missing data handled gracefully
 
-### 3. Cookie Consent
+### 3. Cookies Blocked
 - [ ] Site functions with cookies blocked
-- [ ] Analytics disabled when consent denied
 
 ## Regression Testing
 
@@ -268,7 +262,7 @@ After any updates:
 2. Check all CTAs still work
 3. Verify no console errors
 4. Confirm images still load
-5. Test cookie banner functionality
+5. Confirm no cookie banner and no trackers
 
 ## Bug Reporting
 

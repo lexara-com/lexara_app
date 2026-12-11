@@ -21,10 +21,9 @@
 - [ ] Click "Contact" → Goes to /contact
 - [ ] Test mobile menu (resize browser < 768px)
 
-### 4. Cookie Banner
-- [ ] Cookie banner appears on first visit
-- [ ] Click "Accept All" → Banner disappears
-- [ ] Refresh page → Banner doesn't reappear
+### 4. Privacy
+- [ ] No cookie banner appears, and no cookies are set
+- [ ] /privacy, /terms and /cookies 301 to lexara.com/privacy and /terms
 
 ## Visual Checks (Priority 2)
 
@@ -47,13 +46,11 @@
 ✅ All CSS is inlined (no external stylesheets)
 ✅ All JavaScript is inlined (no external scripts)
 ✅ Images served from CDN (static.lexara.app)
-✅ Cookie consent functionality
 ✅ Responsive mobile menu
 ✅ All page routes work
 
 ## Known Limitations
 ⚠️ Forms are placeholder only (no backend yet)
-⚠️ Analytics only work after cookie consent
 
 ## Expected Behavior
 ✅ All "Sign Up" and "Get Started" CTAs should go to console.lexara.app

@@ -1,0 +1,39 @@
+name: Deploy Test
+
+# Deploys a PR to https://test.lexara.app when it is opened, reopened or pushed to.
+# There is one shared test environment, so the most recent PR activity wins.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lexara-app-test
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # This repo is public: PRs from forks get no secrets, so skip them instead of failing.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: test
+      url: https://test.lexara.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # The Cloudflare account ID comes from wrangler.toml.
+      - run: npm run deploy:test
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

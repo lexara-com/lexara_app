@@ -5,8 +5,9 @@
 //
 // Conversion-focused: it deliberately renders no site nav and its own compact
 // footer rather than HeaderLexara/Footer, so the only ways off the page are
-// the CTAs. Layout still supplies the fonts, analytics and cookie banner.
+// the CTAs. Layout still supplies the fonts and page metadata.
 import Layout from '@/layouts/Layout.astro';
+import { PRIVACY_URL, TERMS_URL } from '@/lib/legal';
 import { partnerSignupUrl, type PartnerLanding } from '@/lib/partners';
 
 interface Props {
@@ -303,9 +304,9 @@ const year = new Date().getFullYear();
           <strong>Lexara <em>Engage</em></strong><br />
           <a href="/">lexara.app</a>
           <span class="f-sep" aria-hidden="true">&middot;</span>
-          <a href="/privacy">Privacy</a>
+          <a href={PRIVACY_URL}>Privacy</a>
           <span class="f-sep" aria-hidden="true">&middot;</span>
-          <a href="/terms">Terms</a>
+          <a href={TERMS_URL}>Terms</a>
         </div>
         <p class="disclaimer">
           {disclaimer} &copy; {year} Lexara Consulting LLC. All rights reserved.

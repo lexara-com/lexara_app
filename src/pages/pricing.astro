@@ -308,41 +308,10 @@ const faqs = [
 
     monthlyToggle.addEventListener('click', () => {
       showMonthly();
-      if (window.logClick) {
-        window.logClick('billing_toggle', { period: 'monthly' });
-      }
     });
 
     annualToggle.addEventListener('click', () => {
       showAnnual();
-      if (window.logClick) {
-        window.logClick('billing_toggle', { period: 'annual' });
-      }
-    });
-
-    // Track pricing CTA clicks
-    document.querySelectorAll('a[href*="signup"]').forEach(link => {
-      link.addEventListener('click', () => {
-        if (window.logClick) {
-          const isAnnual = !annualPrices[0]?.classList.contains('hidden');
-          window.logClick('pricing_cta', {
-            billing_period: isAnnual ? 'annual' : 'monthly',
-            location: link.closest('section')?.querySelector('h2')?.textContent || 'pricing_section'
-          });
-        }
-      });
-    });
-
-    // Track FAQ interactions
-    document.querySelectorAll('details').forEach((detail, index) => {
-      detail.addEventListener('toggle', () => {
-        if (detail.open && window.logClick) {
-          window.logClick('faq_expand', {
-            question: detail.querySelector('h3')?.textContent,
-            index: index
-          });
-        }
-      });
     });
   });
 </script>

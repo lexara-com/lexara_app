@@ -28,9 +28,6 @@ Copy the ID from the output and update the `id` field under `[[kv_namespaces]]` 
 Set these secrets in CloudFlare:
 
 ```bash
-# Statsig server secret (required for analytics)
-wrangler secret put STATSIG_SERVER_SECRET
-
 # Console URL (if different from default)
 wrangler secret put PUBLIC_CONSOLE_URL
 ```
@@ -60,8 +57,6 @@ After deployment, you can also set environment variables in the CloudFlare dashb
 2. Select your worker
 3. Go to Settings > Variables
 4. Add:
-   - `STATSIG_SERVER_SECRET`: Your Statsig server secret
-   - `PUBLIC_STATSIG_CLIENT_KEY`: Your Statsig client key
    - `PUBLIC_CONSOLE_URL`: https://console.lexara.app (or your console URL)
 
 ## Testing

@@ -19,7 +19,6 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.2.2",
-    "@statsig/js-client": "^3.33.2",
     "astro": "^7.2.3"
   },
   "devDependencies": {

@@ -18,9 +18,7 @@ The official product website for Engage by Lexara, built with Astro and deployed
 - **Static Assets**: CloudFlare R2 (via static.lexara.app)
 - **Styling**: Tailwind CSS
 - **Language**: TypeScript
-- **Analytics**:
-  - Google Analytics (G-RQ7HHFQ4LE) with environment tracking
-  - Statsig (feature flags and A/B testing)
+- **Analytics**: Cloudflare Web Analytics (cookieless, injected at the edge)
 - **Session Storage**: CloudFlare KV
 
 ## 🚀 Quick Start
@@ -88,8 +86,7 @@ automatically builds and deploys the production Worker through GitHub Actions.
 │   │   └── ...
 │   ├── lib/            # Utilities and integrations
 │   │   ├── env.ts      # Runtime environment helpers
-│   │   ├── analytics.ts # GA environment detection
-│   │   └── statsig-server.ts
+│   │   └── legal.ts    # lexara.com privacy/terms links and redirects
 │   └── styles/         # Global styles
 ├── functions/          # CloudFlare Workers entry point
 │   └── _worker.js      # Custom worker wrapper
@@ -156,38 +153,28 @@ Deploys to `lexara-app` worker, accessible at `lexara.app` and `www.lexara.app`.
 
 ## 📊 Analytics
 
-### Google Analytics
+The site uses **Cloudflare Web Analytics only**: cookieless, with no advertising
+or behavioural tracking, as the Lexara Privacy Policy
+([lexara.com/privacy](https://lexara.com/privacy)) says. There is no analytics
+script in this repo. Cloudflare injects its beacon at the edge (Web Analytics
+automatic setup in the Cloudflare dashboard), the same way lexara.com gets it.
 
-All environments use the same GA4 property (`G-RQ7HHFQ4LE`) with automatic environment tagging:
+Don't add Google Analytics, Statsig, a cookie-consent banner, tracking cookies,
+or personal data (such as an email address) in URLs. `src/lib/no-tracking.test.ts`
+fails if any of them come back.
 
-**Environment Tracking**: Each pageview and event includes an `environment` custom dimension:
-- `production` - Traffic from lexara.app
-- `test` - Traffic from test.lexara.app
-- `development` - Traffic from dev environments
+### Privacy policy and terms
 
-**Filtering in GA4**:
-1. Go to **Admin** → **Custom definitions** → **Custom dimensions**
-2. Create custom dimension:
-   - Dimension name: `environment`
-   - Scope: Event
-   - Event parameter: `environment`
-3. Use comparisons to filter: `environment = production` or `environment = test`
-
-### Statsig
-
-Feature flags and A/B testing configured for client-side analytics:
-- Server secret: Set via environment variable
-- Client key: Embedded in page
+Lexara publishes one privacy policy and one set of terms, on lexara.com.
+`/privacy`, `/terms` and `/cookies` on lexara.app 301 to
+`https://lexara.com/privacy` and `https://lexara.com/terms` (`/cookies` goes to
+the privacy policy, which covers cookies). See `src/lib/legal.ts`.
 
 ## 🔧 Environment Variables
 
 ### Local Development (.env)
 
 ```bash
-# Statsig Configuration
-STATSIG_SERVER_SECRET=secret-xxx
-PUBLIC_STATSIG_CLIENT_KEY=client-xxx
-
 # Console URLs (fallback - runtime values preferred)
 PUBLIC_CONSOLE_URL=https://test.console.lexara.app
 PUBLIC_API_URL=https://test.console.lexara.app/api/public
@@ -224,9 +211,7 @@ vars = { PUBLIC_CONSOLE_URL = "https://console.lexara.app" }
 - **Integrations** (`/integrations`) - Third-party integrations
 - **Resources** (`/resources`) - Resources and guides
 - **Docs** (`/docs`) - Documentation
-- **Privacy** (`/privacy`) - Privacy policy
-- **Terms** (`/terms`) - Terms of service
-- **Cookies** (`/cookies`) - Cookie policy
+- `/privacy`, `/terms`, `/cookies` - 301 to the policy and terms on lexara.com
 
 ## 🎨 Key Components
 
@@ -244,7 +229,6 @@ vars = { PUBLIC_CONSOLE_URL = "https://console.lexara.app" }
 - `Testimonials.astro` - Client testimonials carousel
 - `CTA.astro` - Call-to-action sections
 - `FooterLexara.astro` - Site footer with links
-- `CookieBanner.astro` - Cookie consent banner
 
 ## 🗄️ CloudFlare Resources
 

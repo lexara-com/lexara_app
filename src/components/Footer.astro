@@ -1,4 +1,6 @@
 ---
+import { PRIVACY_URL, TERMS_URL } from '@/lib/legal';
+
 // Matches the lexara.com footer: the Lexara "L" pattern over light navy,
 // brand on the left, link columns grouped on the right.
 const currentYear = new Date().getFullYear();
@@ -32,10 +34,10 @@ const columns = [
   },
 ];
 
+// One privacy policy and one set of terms for all of Lexara, on lexara.com.
 const legal = [
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/terms', label: 'Terms' },
-  { href: '/cookies', label: 'Cookies' },
+  { href: PRIVACY_URL, label: 'Privacy' },
+  { href: TERMS_URL, label: 'Terms' },
 ];
 ---
 
